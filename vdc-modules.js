@@ -1,4 +1,4 @@
-/* Vai de Circular 1.1: módulos independentes. Desative em VDC_FEATURES. */
+/* Vai de Circular 1.2: módulos complementares. Desative em VDC_FEATURES. */
 (()=>{'use strict';
 const FLAGS=Object.assign({favorites:true,stopDepartures:true,serviceStatus:true,sharing:true},window.VDC_FEATURES||{});
 const data=window.VDC_DATA,core=window.VDC_CORE;if(!data||!core)return;
@@ -15,10 +15,16 @@ updateStatus();if(status)setInterval(updateStatus,60000);
 const quick=(FLAGS.favorites||FLAGS.stopDepartures)?section('Consultar por parada','Consulte passagens estimadas e, se quiser, salve suas paradas mais usadas.'):null;
 let select=null,favWrap=null,results=null;
 if(quick){
- const controls=el('div','vdc-controls');select=el('select','vdc-select');select.setAttribute('aria-label','Selecione uma parada');Object.entries(data.stops).sort((a,b)=>a[1].localeCompare(b[1],'pt-BR')).forEach(([id,name])=>{const o=el('option','',name);o.value=id;select.append(o)});
+ const controls=el('div','vdc-controls');
+ select=el('select','vdc-select');select.setAttribute('aria-label','Selecione uma parada');
+ core.populateStopSelect(select,true);
  const selected=safeGet('vdc-stop-selection');select.value=data.stops[selected]?selected:'ru';
  controls.append(select);
- if(FLAGS.favorites){const add=el('button','vdc-action','☆ Favoritar');add.type='button';add.onclick=()=>{const id=select.value;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id].slice(-5);safeSet(storage,JSON.stringify(favorites));renderFavorites();};controls.append(add)}
+ if(FLAGS.favorites){
+  const add=el('button','vdc-action','☆ Favoritar');add.type='button';
+  add.onclick=()=>{const id=select.value;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id].slice(-5);safeSet(storage,JSON.stringify(favorites));renderFavorites()};
+  controls.append(add);
+ }
  quick.append(controls);
  if(FLAGS.favorites){favWrap=el('div','vdc-favorites');quick.append(favWrap)}
  if(FLAGS.stopDepartures){results=el('div','vdc-stop-results');results.setAttribute('aria-live','polite');quick.append(results)}
@@ -29,7 +35,12 @@ function renderFavorites(){
  const isFavorite=favorites.includes(select.value),add=quick.querySelector('.vdc-action');
  if(add){add.textContent=isFavorite?'★ Remover favorito':'☆ Favoritar';add.setAttribute('aria-pressed',String(isFavorite))}
  if(!favorites.length){favWrap.append(el('span','vdc-small','Nenhuma parada favorita.'));return}
- for(const id of favorites){const b=el('button','vdc-favorite', '★ '+data.stops[id]);b.type='button';b.setAttribute('aria-pressed',String(select.value===id));b.onclick=()=>{select.value=id;select.onchange()};favWrap.append(b)}
+ for(const id of favorites){
+  const b=el('button','vdc-favorite','★ '+data.stops[id]);
+  b.type='button';b.setAttribute('aria-pressed',String(select.value===id));
+  b.onclick=()=>{select.value=id;select.onchange()};
+  favWrap.append(b);
+ }
 }
 function renderStop(){
  if(!results)return;
@@ -38,11 +49,11 @@ function renderStop(){
  if(info.kind!=='weekday'){results.append(el('p','vdc-small',info.detail+'. '+info.message));return}
  if(!rows.length){results.append(el('p','vdc-small','Nenhuma passagem estimada restante hoje para esta parada.'));return}
  results.append(el('p','vdc-small','Próximas passagens de referência, sem GPS em tempo real.'));
- const lineNames={D:'Direto',I:'Inverso',ER:'Expresso Reitoria',ECT:'Expresso C&T'};
  for(const x of rows){
-  const row=el('div','vdc-passage'),code=el('strong','vdc-line-tag',x.line==='ECT'?'C&T':x.line);
+  const lineInfo=data.lines?.[x.line];
+  const row=el('div','vdc-passage'),code=el('strong','vdc-line-tag',lineInfo?.code||x.line);
   code.dataset.line=x.line;
-  row.append(code,el('span','',lineNames[x.line]),el('span','vdc-passage-time',(x.scheduledOrigin?'':'~ ')+core.hh(x.pass)));
+  row.append(code,el('span','',lineInfo?.short||x.line),el('span','vdc-passage-time',(x.scheduledOrigin?'':'~ ')+core.hh(x.pass)));
   results.append(row);
  }
 }
@@ -50,9 +61,7 @@ renderFavorites();renderStop();if(results)setInterval(renderStop,60000);
 if(FLAGS.sharing){
  const share=section('Compartilhar trajeto','Envie um link que abre a consulta principal com origem e destino já selecionados.');
  const fields=el('div','vdc-share-fields'),a=el('select','vdc-select'),b=el('select','vdc-select');
- for(const [key,name] of Object.entries(data.stops).sort((x,y)=>x[1].localeCompare(y[1],'pt-BR'))){
-  for(const sel of [a,b]){const opt=el('option','',name);opt.value=key;sel.append(opt)}
- }
+ core.populateStopSelect(a,true);core.populateStopSelect(b,true);
  a.value=data.stops[safeGet('vdc-origin')]?safeGet('vdc-origin'):'ru';
  b.value=data.stops[safeGet('vdc-dest')]?safeGet('vdc-dest'):'rei';
  const field=(label,control)=>{const box=el('label','vdc-share-field');box.append(el('span','',label),control);return box};
