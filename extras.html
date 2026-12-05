@@ -1,10 +1,57 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4dd19"><meta name="description" content="Ferramentas complementares do Vai de Circular: planejar outra data, salvar paradas, consultar estimativas e compartilhar trajetos."><title>Mais ferramentas — Vai de Circular</title><link rel="stylesheet" href="swiss.css?v=5">
-</head><body>
-<header class="topbar"><div class="wrap"><a class="brand" href="./" aria-label="Vai de Circular — início"><img class="uefy-logo" src="assets/uefyerryeni-u.png?v=17" alt=""><span class="brandtext"><strong>Vai de Circular</strong><span>Circular UFRN · uma iniciativa Uefyerryeni</span></span></a><nav class="nav"><a href="./">Consultar</a><a href="./#horarios">Tabela</a><a href="extras.html" aria-current="page">Mais ferramentas</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">◐</button></nav></div></header>
-<main class="extras-page"><div class="wrap"><div class="intro"><h1>Mais ferramentas</h1><p>Consulte outra data, salve suas paradas e compartilhe trajetos. A consulta rápida continua na <a href="./">página inicial</a>.</p></div><div id="vdc-future" aria-label="Consulta de outra data"></div><div id="vdc-extras" aria-label="Ferramentas adicionais"></div><a class="secondary" href="./">← Voltar à consulta principal</a></div></main>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4dd19">
+<meta name="description" content="Ferramentas complementares do Vai de Circular: planejar outra data, salvar paradas, consultar estimativas e compartilhar trajetos.">
+<title>Mais ferramentas — Vai de Circular</title>
+<link rel="icon" type="image/png" href="assets/uefyerryeni-u.png?v=18">
+<link rel="apple-touch-icon" href="assets/icon-192.png?v=1">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="swiss.css?v=6">
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap">
+  <a class="brand" href="./" aria-label="Vai de Circular — início">
+   <img class="uefy-logo" src="assets/uefyerryeni-u.png?v=18" alt="">
+   <span class="brandtext"><strong>Vai de Circular</strong><span>Circular UFRN · uma iniciativa Uefyerryeni</span></span>
+  </a>
+  <nav class="nav">
+   <a href="./">Consultar</a>
+   <a href="./#horarios">Tabela</a>
+   <a href="extras.html" aria-current="page">Mais ferramentas</a>
+   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">◐</button>
+  </nav>
+ </div>
+</header>
+<main class="extras-page">
+ <div class="wrap">
+  <div class="intro">
+   <h1>Mais ferramentas</h1>
+   <p>Consulte outra data, salve suas paradas e compartilhe trajetos. A consulta rápida continua na <a href="./">página inicial</a>.</p>
+  </div>
+  <div id="vdc-future" aria-label="Consulta de outra data"></div>
+  <div id="vdc-extras" aria-label="Ferramentas adicionais"></div>
+  <a class="secondary" href="./">← Voltar à consulta principal</a>
+ </div>
+</main>
+<footer class="about vdc-secondary-section" id="sobre">
+ <div class="wrap">
+  <div class="about-line">
+   <a class="initiative-card" href="https://uefyerryeni.github.io/" target="_blank" rel="noopener"><img class="uefy-logo" src="assets/uefyerryeni-u.png?v=18" alt="Marca Uefyerryeni"><span><small>Uma iniciativa</small><strong>Uefyerryeni</strong></span></a>
+   <span class="about-copy">Vai de Circular é um projeto independente para consulta do Circular da UFRN. Sem GPS ou rastreamento dos ônibus em tempo real.</span>
+  </div>
+ </div>
+</footer>
 <button class="to-top" id="toTop" type="button" aria-label="Voltar ao início">↑</button>
-<script src="app-data.js?v=23"></script><script src="vdc-core.js?v=2"></script><script>
+<script src="app-data.js?v=24"></script>
+<script src="vdc-core.js?v=3"></script>
+<script>
 (function(){
  const t=document.querySelector('#themeToggle'),top=document.querySelector('#toTop');
  let dark=false;try{dark=(localStorage.getItem('vai-de-circular-theme')||localStorage.getItem('vai-circular-theme'))==='dark'}catch{}
@@ -13,6 +60,11 @@
  sync();addEventListener('scroll',()=>top.classList.toggle('show',scrollY>420),{passive:true});
  top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 })();
-</script><script>window.VDC_FEATURES={favorites:true,stopDepartures:true,serviceStatus:false,sharing:true,futurePlanner:true};</script><script src="vdc-modules.js?v=3"></script><script src="vdc-future.js?v=4"></script>
+</script>
+<script>window.VDC_FEATURES={favorites:true,stopDepartures:true,serviceStatus:false,sharing:true,futurePlanner:true};</script>
+<script src="vdc-modules.js?v=4"></script>
+<script src="vdc-future.js?v=5"></script>
+<script>if('serviceWorker'in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b531a91ec423469a888a68a8ced8cb01"}'></script><!-- End Cloudflare Web Analytics -->
-</body></html>
+</body>
+</html>
