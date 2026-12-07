@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vdc-shell-v4';
+const CACHE_NAME = 'vdc-shell-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -9,7 +9,6 @@ const SHELL_ASSETS = [
   './app.js',
   './vdc-modules.js',
   './vdc-future.js',
-  './vdc-map.js',
   './manifest.webmanifest',
   './assets/uefyerryeni-u.png',
   './assets/icon-192.png'
