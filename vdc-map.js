@@ -576,6 +576,8 @@ async function initOrUpdateMap(){
   stage.replaceChildren();
   const canvas=el('div','vdc-map-canvas');
   canvas.id='vdc-map-canvas';
+  canvas.style.width='100%';
+  canvas.style.minHeight='340px';
   canvas.setAttribute('role','region');
   canvas.setAttribute('aria-label','Mapa interativo das linhas do Circular da UFRN');
   stage.append(canvas);
