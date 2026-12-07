@@ -36,6 +36,7 @@
    <p>Consulte outra data, salve suas paradas e compartilhe trajetos. A consulta rápida continua na <a href="./">página inicial</a>.</p>
   </div>
   <div id="vdc-future" aria-label="Consulta de outra data"></div>
+  <div id="vdc-map" aria-label="Mapa interativo das linhas"></div>
   <div id="vdc-extras" aria-label="Ferramentas adicionais"></div>
   <a class="secondary" href="./">← Voltar à consulta principal</a>
  </div>
@@ -61,9 +62,10 @@
  top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 })();
 </script>
-<script>window.VDC_FEATURES={favorites:true,stopDepartures:true,serviceStatus:false,sharing:true,futurePlanner:true};</script>
+<script>window.VDC_FEATURES={favorites:true,stopDepartures:true,serviceStatus:false,sharing:true,futurePlanner:true,lineMap:true};</script>
 <script src="vdc-modules.js?v=4"></script>
 <script src="vdc-future.js?v=5"></script>
+<script src="vdc-map.js?v=1"></script>
 <script>if('serviceWorker'in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b531a91ec423469a888a68a8ced8cb01"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
