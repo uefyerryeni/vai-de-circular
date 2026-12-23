@@ -67,11 +67,33 @@ function bindCopyRoute(btn,o,d){
 }
 
 function renderVacationNotice(){
- const box=document.querySelector('#vacationNotice'),cfg=VDC_DATA.vacationNotice;
+ const box=document.querySelector('#vacationNotice'),modal=document.querySelector('#vacationModal'),cfg=VDC_DATA.vacationNotice;
  if(!box)return;
- if(!cfg||!cfg.active){box.hidden=true;box.innerHTML='';return}
+ if(!cfg||!cfg.active){
+  box.hidden=true;box.innerHTML='';
+  if(modal){modal.hidden=true;modal.innerHTML=''}
+  return;
+ }
  box.hidden=false;
- box.innerHTML='<div class="vacation-banner card" role="region" aria-label="Aviso de horário de férias"><div class="vacation-banner-copy"><span class="vacation-pill">'+cfg.badge+'</span><strong>'+cfg.title+'</strong><p>'+cfg.desc+'</p></div><a class="vacation-cta" href="ferias.html">'+cfg.cta+' <span aria-hidden="true">→</span></a></div>';
+ box.innerHTML='<div class="vacation-banner card" role="region" aria-label="Aviso de horário de férias"><div class="vacation-banner-copy"><span class="vacation-pill"><i class="vacation-dot" aria-hidden="true"></i>'+cfg.badge+'</span><strong>'+cfg.title+'</strong><p>'+cfg.desc+'</p></div><a class="vacation-cta" href="ferias.html">'+cfg.cta+' <span aria-hidden="true">→</span></a></div>';
+
+ if(!modal)return;
+ let seen=false;
+ try{seen=sessionStorage.getItem('vdc-vacation-modal-seen')==='1'}catch{}
+ if(seen)return;
+ modal.hidden=false;
+ modal.innerHTML='<div class="vacation-modal-backdrop" data-close="1"></div><div class="vacation-modal-dialog card" role="dialog" aria-modal="true" aria-labelledby="vacationModalTitle" tabindex="-1"><button class="vacation-modal-close" type="button" aria-label="Fechar aviso" data-close="1">×</button><span class="vacation-pill"><i class="vacation-dot" aria-hidden="true"></i>'+cfg.badge+'</span><h2 id="vacationModalTitle">'+cfg.title+'</h2><p>'+cfg.desc+'</p><div class="vacation-modal-actions"><a class="vacation-modal-primary" href="ferias.html" id="vacationModalGo">'+cfg.cta+' <span aria-hidden="true">→</span></a><button class="secondary vacation-modal-dismiss" type="button" data-close="1">Continuar na consulta normal</button></div></div>';
+ const close=()=>{
+  modal.hidden=true;modal.innerHTML='';
+  try{sessionStorage.setItem('vdc-vacation-modal-seen','1')}catch{}
+  document.removeEventListener('keydown',onKey);
+ };
+ const onKey=e=>{if(e.key==='Escape')close()};
+ document.addEventListener('keydown',onKey);
+ modal.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',close));
+ const dlg=modal.querySelector('.vacation-modal-dialog'),go=modal.querySelector('#vacationModalGo');
+ if(go)go.addEventListener('click',()=>{try{sessionStorage.setItem('vdc-vacation-modal-seen','1')}catch{}});
+ if(dlg)requestAnimationFrame(()=>dlg.focus());
 }
 
 function serviceBadge(){
