@@ -1,12 +1,14 @@
-const CACHE_NAME = 'vdc-shell-v2';
+const CACHE_NAME = 'vdc-shell-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',
+  './ferias.html',
   './extras.html',
   './swiss.css',
   './app-data.js',
   './vdc-core.js',
   './app.js',
+  './ferias.js',
   './vdc-modules.js',
   './vdc-future.js',
   './manifest.webmanifest',

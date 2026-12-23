@@ -78,4 +78,29 @@ for (const legacy of ['styles.css', 'vdc-modules.css', 'vdc-future.css', 'vdc-si
   assert.equal(fs.existsSync(path.join(root, legacy)), false, `CSS legado não deveria existir: ${legacy}`);
 }
 
-console.log(`OK: ${direct} pares diretos, ${connected} pares via conexão no Terminal RU, 0 sem rota.`);
+// 7. Tabela e rotas de férias (trajeto do Direto + encerramento 18:25 -> 18:40 no Via Direta)
+assert.equal(data.schedule.ru.F.length, 17, 'Férias deve ter 17 saídas do Terminal RU');
+assert.equal(data.schedule.vd.F.length, 17, 'Férias deve ter 17 retornos pelo Via Direta (06:35 a 18:05)');
+assert.equal(data.vacationRows.length, 18, 'Tabela visual de férias deve ter 18 linhas');
+assert.equal(fs.existsSync(path.join(root, 'ferias.html')), true, 'ferias.html deve existir');
+assert.equal(fs.existsSync(path.join(root, 'ferias.js')), true, 'ferias.js deve existir');
+
+const vacFirst = core.candidates('via', 'rei', weekday, core.minutes('06:00'), 5, 'vacation');
+assert.equal(core.hh(vacFirst[0]?.pass), '06:35', 'Primeira saída de férias na Via Direta deve ser 06:35');
+assert.equal(core.hh(vacFirst[0]?.arrival), '06:41', 'Chegada estimada na Reitoria às 06:41');
+
+const vacLastToVia = core.candidates('ru', 'via', weekday, core.minutes('18:10'), 5, 'vacation');
+assert.equal(vacLastToVia.length, 1, 'Deve existir apenas a última viagem das 18:25 até o Via Direta');
+assert.equal(core.hh(vacLastToVia[0].pass), '18:25');
+assert.equal(core.hh(vacLastToVia[0].arrival), '18:40');
+
+const vacLastAfterVia = core.candidates('ru', 'rei', weekday, core.minutes('18:10'), 5, 'vacation');
+assert.equal(vacLastAfterVia.length, 0, 'Última viagem das 18:25 não deve continuar após o Via Direta');
+
+const vacFromViaLate = core.candidates('via', 'ru', weekday, core.minutes('18:10'), 5, 'vacation');
+assert.equal(vacFromViaLate.length, 0, 'Não deve haver retorno do Via Direta para o RU após 18:05');
+
+const vacCet = core.passages('cet', weekday, core.minutes('07:00'), 3, 'vacation');
+assert.equal(core.hh(vacCet[0]?.pass), '07:16', 'Passagem estimada no C&T às ~07:16 (saída RU 07:10 + 6 min)');
+
+console.log(`OK: ${direct} pares diretos, ${connected} pares via conexão no Terminal RU, 0 sem rota, e tabela de férias validada.`);

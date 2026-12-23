@@ -66,6 +66,14 @@ function bindCopyRoute(btn,o,d){
  };
 }
 
+function renderVacationNotice(){
+ const box=document.querySelector('#vacationNotice'),cfg=VDC_DATA.vacationNotice;
+ if(!box)return;
+ if(!cfg||!cfg.active){box.hidden=true;box.innerHTML='';return}
+ box.hidden=false;
+ box.innerHTML='<div class="vacation-banner card" role="region" aria-label="Aviso de horário de férias"><div class="vacation-banner-copy"><span class="vacation-pill">'+cfg.badge+'</span><strong>'+cfg.title+'</strong><p>'+cfg.desc+'</p></div><a class="vacation-cta" href="ferias.html">'+cfg.cta+' <span aria-hidden="true">→</span></a></div>';
+}
+
 function serviceBadge(){
  const info=CORE.service(),d=info.kind;
  const b=document.querySelector('#serviceBadge');
@@ -275,6 +283,6 @@ const top=document.querySelector('#toTop');
 addEventListener('scroll',()=>top.classList.toggle('show',scrollY>420),{passive:true});
 top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
-serviceBadge();renderLines();renderSchedule();renderBest(false);renderDepartures();
+renderVacationNotice();serviceBadge();renderLines();renderSchedule();renderBest(false);renderDepartures();
 setInterval(()=>{serviceBadge();renderBest(true);renderDepartures();renderSchedule()},60000);
 })();

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4dd19">
+<meta name="description" content="Tabela especial de férias do Circular da UFRN com consulta de trajetos e estimativas por parada no percurso do Circular Direto.">
+<title>Horários de férias — Vai de Circular</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Horários de férias — Vai de Circular">
+<meta property="og:description" content="Consulte a tabela de férias e as estimativas de passagem por parada no trajeto do Circular Direto da UFRN.">
+<link rel="icon" type="image/png" href="assets/uefyerryeni-u.png?v=18">
+<link rel="apple-touch-icon" href="assets/icon-192.png?v=1">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="swiss.css?v=8">
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap">
+  <a class="brand" href="./" aria-label="Vai de Circular — início">
+   <img class="uefy-logo" src="assets/uefyerryeni-u.png?v=18" alt="">
+   <span class="brandtext"><strong>Vai de Circular</strong><span>Circular UFRN · uma iniciativa Uefyerryeni</span></span>
+  </a>
+  <nav class="nav">
+   <a href="./">Consultar</a>
+   <a href="#horarios" aria-current="page">Férias</a>
+   <a href="extras.html">Mais ferramentas</a>
+   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">◐</button>
+  </nav>
+ </div>
+</header>
+<main>
+ <section class="hero" id="consulta">
+  <div class="wrap">
+   <div class="hero-head">
+    <div class="hero-copy">
+     <div class="eyebrow">Circular da UFRN · Período de férias</div>
+     <h1>Horários de férias</h1>
+     <p>Consulte a tabela especial de férias e as estimativas por parada no trajeto do Circular Direto.</p>
+     <div class="status-strip">
+      <span id="vacationStatus">Tabela de férias</span>
+      <span>Percurso do Circular Direto · última viagem às 18:40</span>
+     </div>
+     <div class="vacation-back-row">
+      <a class="secondary" href="./">← Voltar à consulta principal</a>
+     </div>
+    </div>
+   </div>
+   <div id="vacationCalendarNotice" hidden></div>
+   <div class="planner card">
+    <div class="field"><label for="origin">De onde</label><select id="origin"></select></div>
+    <button class="swap" id="swapBtn" type="button" aria-label="Inverter origem e destino"><span class="swap-icon" aria-hidden="true"><span>↑</span><span>↓</span></span></button>
+    <div class="field"><label for="dest">Para onde</label><select id="dest"></select></div>
+    <button class="go" id="findBtn" type="button">Consultar horários de férias</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="resultado">
+  <div class="wrap">
+   <div class="section-head">
+    <h2>Melhor opção nas férias</h2>
+    <p>Estimada pelo trajeto do Circular Direto.</p>
+   </div>
+   <div class="best-card card" id="bestCard" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section class="section route-section">
+  <div class="wrap">
+   <div class="section-head">
+    <h2>Percurso estimado</h2>
+    <p>Os horários nas paradas seguem a referência do Circular Direto e podem variar.</p>
+   </div>
+   <div class="route-card card" id="routeCard"></div>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="wrap">
+   <div class="section-head">
+    <h2>Próximas passagens</h2>
+    <p id="departureContext">Passagens estimadas na parada selecionada.</p>
+   </div>
+   <div class="departures" id="departures"></div>
+  </div>
+ </section>
+
+ <section class="section" id="horarios">
+  <div class="wrap">
+   <div class="section-head">
+    <h2>Tabela completa de férias</h2>
+    <p>Saída do Terminal RU e passagem/saída pelo Via Direta.</p>
+   </div>
+   <div class="schedule card vacation-table-card">
+    <div class="schedule-intro">
+     <div>
+      <h3>Horários de referência · Férias</h3>
+      <span>Válidos durante o período de férias · trajeto do Circular Direto.</span>
+     </div>
+     <span id="vacationTableStatus">17 saídas do RU · 18 passagens no Via Direta</span>
+    </div>
+    <div class="vacation-table-head">
+     <div>Saída RU</div>
+     <div>Via Direta</div>
+    </div>
+    <div class="vacation-table-body" id="vacationTableBody"></div>
+    <div style="padding:0 16px">
+     <div class="service-alert" role="note">
+      <span class="alert-icon" aria-hidden="true">!</span>
+      <div>
+       <strong>Atenção sobre a última viagem</strong>
+       <p>A última viagem sai do Terminal RU às <strong>18:25</strong> e <strong>termina no Via Direta às 18:40</strong>. Não há retorno ao RU após este horário.</p>
+      </div>
+     </div>
+    </div>
+    <div class="schedule-foot">Os horários intermediários das paradas são calculados a partir do percurso do Circular Direto (~15 min do RU ao Via Direta e ~30 min na volta completa). Não há GPS ou rastreamento em tempo real.</div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="about vdc-secondary-section" id="sobre">
+ <div class="wrap">
+  <div class="about-line">
+   <a class="initiative-card" href="https://uefyerryeni.github.io/" target="_blank" rel="noopener"><img class="uefy-logo" src="assets/uefyerryeni-u.png?v=18" alt="Marca Uefyerryeni"><span><small>Uma iniciativa</small><strong>Uefyerryeni</strong></span></a>
+   <span class="about-copy">Vai de Circular é um projeto independente para consulta do Circular da UFRN. Não é um serviço oficial da UFRN. Sem GPS ou rastreamento dos ônibus em tempo real. Horários sujeitos a alterações, inclusive suspensões de serviço.</span>
+  </div>
+ </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Voltar ao início">↑</button>
+<script src="app-data.js?v=25"></script>
+<script src="vdc-core.js?v=4"></script>
+<script src="ferias.js?v=1"></script>
+<script>if('serviceWorker'in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b531a91ec423469a888a68a8ced8cb01"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

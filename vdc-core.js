@@ -58,11 +58,11 @@ function preferScheduled(map,key,item){
  const prev=map.get(key);
  if(!prev||(!prev.scheduledOrigin&&item.scheduledOrigin))map.set(key,item);
 }
-function candidates(origin,dest,iso=localISO(),from=now(),limit=10){
- if(!data||service(iso).kind!=='weekday'||!data.stops[origin]||!data.stops[dest]||origin===dest)return[];
+function candidates(origin,dest,iso=localISO(),from=now(),limit=10,dayMode='weekday'){
+ if(!data||(dayMode==='weekday'&&service(iso).kind!=='weekday')||!data.stops[origin]||!data.stops[dest]||origin===dest)return[];
  const bestByTrip=new Map();
  for(const r of Object.values(data.routes)){
-  if(r.day!=='weekday')continue;
+  if(r.day!==dayMode)continue;
   const arr=(data.schedule[r.terminal]||{})[r.line]||[];
   for(let a=0;a<r.stops.length;a++){
    if(r.stops[a][0]!==origin)continue;
@@ -72,7 +72,7 @@ function candidates(origin,dest,iso=localISO(),from=now(),limit=10){
     arr.forEach((t,i)=>{
      const base=minutes(t),pass=base+off,arrival=base+end;
      if(pass<from||pass>=1440||arrival>=1440)return;
-     if(r.terminal==='ru'&&(r.line==='D'||r.line==='I')&&i===arr.length-1&&end>(r.line==='D'?15:10))return;
+     if(r.terminal==='ru'&&(r.line==='D'||r.line==='I'||r.line==='F')&&i===arr.length-1&&end>(r.line==='I'?10:15))return;
      const item={r,line:r.line,pass,wait:pass-from,arrival,a,b,scheduledOrigin:r.originScheduled!==false&&off===0};
      preferScheduled(bestByTrip,item.line+'|'+item.pass+'|'+item.arrival+'|'+origin+'|'+dest,item);
     });
@@ -83,15 +83,15 @@ function candidates(origin,dest,iso=localISO(),from=now(),limit=10){
   .sort((a,b)=>a.arrival-b.arrival||a.pass-b.pass)
   .slice(0,limit);
 }
-function connections(origin,dest,iso=localISO(),from=now(),limit=4,hub='ru'){
- if(!data||service(iso).kind!=='weekday'||!data.stops[origin]||!data.stops[dest]||origin===dest||origin===hub||dest===hub)return[];
- if(candidates(origin,dest,iso,0,1).length>0)return[];
- const firstLegs=candidates(origin,hub,iso,from,16);
+function connections(origin,dest,iso=localISO(),from=now(),limit=4,hub='ru',dayMode='weekday'){
+ if(!data||(dayMode==='weekday'&&service(iso).kind!=='weekday')||!data.stops[origin]||!data.stops[dest]||origin===dest||origin===hub||dest===hub)return[];
+ if(candidates(origin,dest,iso,0,1,dayMode).length>0)return[];
+ const firstLegs=candidates(origin,hub,iso,from,16,dayMode);
  if(!firstLegs.length)return[];
  const results=[];
  const seen=new Set();
  for(const leg1 of firstLegs){
-  const secondLegs=candidates(hub,dest,iso,leg1.arrival+2,4);
+  const secondLegs=candidates(hub,dest,iso,leg1.arrival+2,4,dayMode);
   const leg2=secondLegs[0];
   if(!leg2)continue;
   const waitTransfer=leg2.pass-leg1.arrival;
@@ -103,27 +103,28 @@ function connections(origin,dest,iso=localISO(),from=now(),limit=4,hub='ru'){
  }
  return results.sort((a,b)=>a.arrival-b.arrival||a.pass-b.pass).slice(0,limit);
 }
-function departures(terminal='vd',iso=localISO(),from=now(),limit=4){
- if(service(iso).kind!=='weekday')return[];
+function departures(terminal='vd',iso=localISO(),from=now(),limit=4,dayMode='weekday'){
+ if(dayMode==='weekday'&&service(iso).kind!=='weekday')return[];
  const result=[];
- for(const line of ['D','I','ER','ECT']){
+ const lineIds=dayMode==='vacation'?['F']:['D','I','ER','ECT'];
+ for(const line of lineIds){
   const arr=(data.schedule[terminal]||{})[line]||[];
   const t=arr.find(x=>minutes(x)>=from);if(t)result.push({line,pass:minutes(t)});
  }
  return result.sort((a,b)=>a.pass-b.pass).slice(0,limit);
 }
-function passages(stop,iso=localISO(),from=now(),limit=5){
- if(!data.stops[stop]||service(iso).kind!=='weekday')return[];
+function passages(stop,iso=localISO(),from=now(),limit=5,dayMode='weekday'){
+ if(!data.stops[stop]||(dayMode==='weekday'&&service(iso).kind!=='weekday'))return[];
  const bestByTime=new Map();
  for(const r of Object.values(data.routes)){
-  if(r.day!=='weekday')continue;
+  if(r.day!==dayMode)continue;
   const times=(data.schedule[r.terminal]||{})[r.line]||[];
   for(let j=0;j<r.stops.length-1;j++){
    if(r.stops[j][0]!==stop)continue;
    times.forEach((t,i)=>{
     const offset=r.stops[j][1],pass=minutes(t)+offset;
     if(pass<from||pass>=1440)return;
-    if(r.terminal==='ru'&&(r.line==='D'||r.line==='I')&&i===times.length-1&&offset>(r.line==='D'?15:10))return;
+    if(r.terminal==='ru'&&(r.line==='D'||r.line==='I'||r.line==='F')&&i===times.length-1&&offset>(r.line==='I'?10:15))return;
     const item={line:r.line,pass,scheduledOrigin:r.originScheduled!==false&&offset===0};
     preferScheduled(bestByTime,item.line+'|'+item.pass,item);
    });
